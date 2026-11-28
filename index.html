@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ZUSE WORLD EXPLORER</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #071426;
+    color: white;
+}
+
+header {
+    background: #10243d;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    color: #00d4ff;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+.hero {
+    text-align: center;
+    padding: 90px 20px;
+    background: linear-gradient(135deg,#09203f,#164e75);
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #cbd5e1;
+}
+
+.search {
+    margin-top: 30px;
+    padding: 15px;
+    width: 80%;
+    max-width: 450px;
+    border-radius: 30px;
+    border: none;
+    font-size: 16px;
+}
+
+h2 {
+    text-align: center;
+    margin: 45px 0 25px;
+    color: #00d4ff;
+}
+
+.countries {
+    padding: 20px 7%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #142a43;
+    border-radius: 12px;
+    padding: 22px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    background: #1d3c5c;
+}
+
+.flag {
+    font-size: 45px;
+}
+
+.card h3 {
+    margin: 12px 0;
+}
+
+.card p {
+    color: #cbd5e1;
+    margin: 8px 0;
+}
+
+button {
+    background: #00bce4;
+    color: #071426;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+button:hover {
+    background: #00e0ff;
+}
+
+.calculator {
+    background: #10243d;
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.calculator input,
+.calculator select {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border-radius: 7px;
+    border: none;
+}
+
+#result {
+    margin-top: 20px;
+    color: #00e0ff;
+    line-height: 2;
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    background: #10243d;
+    margin-top: 50px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">🌍 ZUSE WORLD</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#countries">Countries</a>
+<a href="#calculator">Travel Budget</a>
+</nav>
+
+</header>
+
+<section class="hero" id="home">
+
+<h1>EXPLORE THE WORLD</h1>
+
+<p>Discover Countries, Explore Places and Calculate Your Travel Budget.</p>
+
+<input
+class="search"
+type="text"
+id="search"
+placeholder="🔍 Search any country..."
+>
+
+</section>
+
+<h2 id="countries">🌎 EXPLORE 195 COUNTRIES</h2>
+
+<div class="countries" id="countryList"></div>
+
+<h2 id="calculator">✈️ TRAVEL BUDGET CALCULATOR</h2>
+
+<div class="calculator">
+
+<h3>Calculate Your Travel Expenses</h3>
+
+<label>Select Country</label>
+
+<select id="destination">
+<option value="">Choose a country</option>
+</select>
+
+<label>Number of Days</label>
+
+<input type="number" id="days" value="7" min="1">
+
+<button onclick="calculateBudget()">
+Calculate Budget
+</button>
+
+<div id="result"></div>
+
+<p style="color:#aaa;font-size:12px;margin-top:15px;">
+*Estimated budget only. Actual travel prices may differ.
+</p>
+
+</div>
+
+<footer>
+
+<h3>🌍 ZUSE WORLD EXPLORER</h3>
+
+<p>Explore the World. Discover New Dreams.</p>
+
+<p>Created for Zuse | 2026</p>
+
+</footer>
+
+<script>
+
+// OFFLINE COUNTRY DATABASE
+
+const rawCountries = `
+
+Afghanistan|AF|Asia
+Albania|AL|Europe
+Algeria|DZ|Africa
+Andorra|AD|Europe
+Angola|AO|Africa
+Antigua and Barbuda|AG|Americas
+Argentina|AR|Americas
+Armenia|AM|Asia
+Australia|AU|Oceania
+Austria|AT|Europe
+Azerbaijan|AZ|Asia
+Bahamas|BS|Americas
+Bahrain|BH|Asia
+Bangladesh|BD|Asia
+Barbados|BB|Americas
+Belarus|BY|Europe
+Belgium|BE|Europe
+Belize|BZ|Americas
+Benin|BJ|Africa
+Bhutan|BT|Asia
+Bolivia|BO|Americas
+Bosnia and Herzegovina|BA|Europe
+Botswana|BW|Africa
+Brazil|BR|Americas
+Brunei|BN|Asia
+Bulgaria|BG|Europe
+Burkina Faso|BF|Africa
+Burundi|BI|Africa
+Cabo Verde|CV|Africa
+Cambodia|KH|Asia
+Cameroon|CM|Africa
+Canada|CA|Americas
+Central African Republic|CF|Africa
+Chad|TD|Africa
+Chile|CL|Americas
+China|CN|Asia
+Colombia|CO|Americas
+Comoros|KM|Africa
+Congo|CG|Africa
+Costa Rica|CR|Americas
+Croatia|HR|Europe
+Cuba|CU|Americas
+Cyprus|CY|Asia
+Czechia|CZ|Europe
+Democratic Republic of the Congo|CD|Africa
+Denmark|DK|Europe
+Djibouti|DJ|Africa
+Dominica|DM|Americas
+Dominican Republic|DO|Americas
+Ecuador|EC|Americas
+Egypt|EG|Africa
+El Salvador|SV|Americas
+Equatorial Guinea|GQ|Africa
+Eritrea|ER|Africa
+Estonia|EE|Europe
+Eswatini|SZ|Africa
+Ethiopia|ET|Africa
+Fiji|FJ|Oceania
+Finland|FI|Europe
+France|FR|Europe
+Gabon|GA|Africa
+Gambia|GM|Africa
+Georgia|GE|Asia
+Germany|DE|Europe
+Ghana|GH|Africa
+Greece|GR|Europe
+Grenada|GD|Americas
+Guatemala|GT|Americas
+Guinea|GN|Africa
+Guinea-Bissau|GW|Africa
+Guyana|GY|Americas
+Haiti|HT|Americas
+Honduras|HN|Americas
+Hungary|HU|Europe
+Iceland|IS|Europe
+India|IN|Asia
+Indonesia|ID|Asia
+Iran|IR|Asia
+Iraq|IQ|Asia
+Ireland|IE|Europe
+Israel|IL|Asia
+Italy|IT|Europe
+Jamaica|JM|Americas
+Japan|JP|Asia
+Jordan|JO|Asia
+Kazakhstan|KZ|Asia
+Kenya|KE|Africa
+Kiribati|KI|Oceania
+Kuwait|KW|Asia
+Kyrgyzstan|KG|Asia
+Laos|LA|Asia
+Latvia|LV|Europe
+Lebanon|LB|Asia
+Lesotho|LS|Africa
+Liberia|LR|Africa
+Libya|LY|Africa
+Liechtenstein|LI|Europe
+Lithuania|LT|Europe
+Luxembourg|LU|Europe
+Madagascar|MG|Africa
+Malawi|MW|Africa
+Malaysia|MY|Asia
+Maldives|MV|Asia
+Mali|ML|Africa
+Malta|MT|Europe
+Marshall Islands|MH|Oceania
+Mauritania|MR|Africa
+Mauritius|MU|Africa
+Mexico|MX|Americas
+Micronesia|FM|Oceania
+Moldova|MD|Europe
+Monaco|MC|Europe
+Mongolia|MN|Asia
+Montenegro|ME|Europe
+Morocco|MA|Africa
+Mozambique|MZ|Africa
+Myanmar|MM|Asia
+Namibia|NA|Africa
+Nauru|NR|Oceania
+Nepal|NP|Asia
+Netherlands|NL|Europe
+New Zealand|NZ|Oceania
+Nicaragua|NI|Americas
+Niger|NE|Africa
+Nigeria|NG|Africa
+North Korea|KP|Asia
+North Macedonia|MK|Europe
+Norway|NO|Europe
+Oman|OM|Asia
+Pakistan|PK|Asia
+Palau|PW|Oceania
+Palestine|PS|Asia
+Panama|PA|Americas
+Papua New Guinea|PG|Oceania
+Paraguay|PY|Americas
+Peru|PE|Americas
+Philippines|PH|Asia
+Poland|PL|Europe
+Portugal|PT|Europe
+Qatar|QA|Asia
+Romania|RO|Europe
+Russia|RU|Europe
+Rwanda|RW|Africa
+Saint Kitts and Nevis|KN|Americas
+Saint Lucia|LC|Americas
+Saint Vincent and the Grenadines|VC|Americas
+Samoa|WS|Oceania
+San Marino|SM|Europe
+Sao Tome and Principe|ST|Africa
+Saudi Arabia|SA|Asia
+Senegal|SN|Africa
+Serbia|RS|Europe
+Seychelles|SC|Africa
+Sierra Leone|SL|Africa
+Singapore|SG|Asia
+Slovakia|SK|Europe
+Slovenia|SI|Europe
+Solomon Islands|SB|Oceania
+Somalia|SO|Africa
+South Africa|ZA|Africa
+South Korea|KR|Asia
+South Sudan|SS|Africa
+Spain|ES|Europe
+Sri Lanka|LK|Asia
+Sudan|SD|Africa
+Suriname|SR|Americas
+Sweden|SE|Europe
+Switzerland|CH|Europe
+Syria|SY|Asia
+Tajikistan|TJ|Asia
+Tanzania|TZ|Africa
+Thailand|TH|Asia
+Timor-Leste|TL|Asia
+Togo|TG|Africa
+Tonga|TO|Oceania
+Trinidad and Tobago|TT|Americas
+Tunisia|TN|Africa
+Turkey|TR|Asia
+Turkmenistan|TM|Asia
+Tuvalu|TV|Oceania
+Uganda|UG|Africa
+Ukraine|UA|Europe
+United Arab Emirates|AE|Asia
+United Kingdom|GB|Europe
+United States|US|Americas
+Uruguay|UY|Americas
+Uzbekistan|UZ|Asia
+Vanuatu|VU|Oceania
+Vatican City|VA|Europe
+Venezuela|VE|Americas
+Vietnam|VN|Asia
+Yemen|YE|Asia
+Zambia|ZM|Africa
+Zimbabwe|ZW|Africa
+
+`;
+
+const countries = rawCountries.trim().split("\n").map(line => {
+
+    const [name, code, region] = line.split("|");
+
+    return {name, code, region};
+
+});
+
+// FLAG GENERATOR
+
+function getFlag(code) {
+
+    return String.fromCodePoint(
+        ...[...code].map(char =>
+            127397 + char.charCodeAt(0)
+        )
+    );
+
+}
+
+// REGIONAL DAILY BUDGET ESTIMATES IN NPR
+
+const dailyRates = {
+    Asia: 4500,
+    Europe: 10000,
+    Africa: 5000,
+    Americas: 7500,
+    Oceania: 9000
+};
+
+// DISPLAY COUNTRIES
+
+const countryList = document.getElementById("countryList");
+const destination = document.getElementById("destination");
+
+function showCountries(data) {
+
+    countryList.innerHTML = "";
+
+    data.forEach(country => {
+
+        const card = document.createElement("div");
+
+        card.className = "card";
+
+        const flag = document.createElement("div");
+        flag.className = "flag";
+        flag.textContent = getFlag(country.code);
+
+        const title = document.createElement("h3");
+        title.textContent = country.name;
+
+        const region = document.createElement("p");
+        region.textContent = "🌎 Region: " + country.region;
+
+        const budget = document.createElement("p");
+        budget.textContent =
+            "💰 Daily estimate: NPR " +
+            dailyRates[country.region].toLocaleString("en-IN");
+
+        const button = document.createElement("button");
+        button.textContent = "Calculate Budget";
+
+        button.onclick = () => {
+
+            destination.value = country.code;
+
+            document.getElementById("calculator")
+            .scrollIntoView({behavior:"smooth"});
+
+            calculateBudget();
+
+        };
+
+        card.append(flag, title, region, budget, button);
+
+        countryList.appendChild(card);
+
+    });
+
+}
+
+// COUNTRY SELECT MENU
+
+countries.forEach(country => {
+
+    const option = document.createElement("option");
+
+    option.value = country.code;
+
+    option.textContent =
+        getFlag(country.code) + " " + country.name;
+
+    destination.appendChild(option);
+
+});
+
+// SEARCH COUNTRY
+
+document.getElementById("search").addEventListener("input", function() {
+
+    const searchValue = this.value.toLowerCase();
+
+    const filtered = countries.filter(country =>
+        country.name.toLowerCase().includes(searchValue)
+    );
+
+    showCountries(filtered);
+
+});
+
+// TRAVEL BUDGET CALCULATOR
+
+function calculateBudget() {
+
+    const code = destination.value;
+
+    const days = Number(document.getElementById("days").value);
+
+    const result = document.getElementById("result");
+
+    const country = countries.find(c => c.code === code);
+
+    if (!country || !Number.isInteger(days) || days < 1) {
+
+        result.textContent =
+            "Please select a country and valid number of days.";
+
+        return;
+
+    }
+
+    const daily = dailyRates[country.region];
+
+    const flight = 35000;
+
+    const hotel = daily * 0.40 * days;
+
+    const food = daily * 0.25 * days;
+
+    const transport = daily * 0.15 * days;
+
+    const other = daily * 0.20 * days;
+
+    const total =
+        flight + hotel + food + transport + other;
+
+    result.innerHTML = `
+
+        <h3>✈️ ${country.name} Travel Estimate</h3>
+
+        <p>Flight: NPR ${flight.toLocaleString("en-IN")}</p>
+
+        <p>Hotel: NPR ${Math.round(hotel).toLocaleString("en-IN")}</p>
+
+        <p>Food: NPR ${Math.round(food).toLocaleString("en-IN")}</p>
+
+        <p>Transport: NPR ${Math.round(transport).toLocaleString("en-IN")}</p>
+
+        <p>Other Expenses: NPR ${Math.round(other).toLocaleString("en-IN")}</p>
+
+        <hr>
+
+        <h3>Total: NPR ${Math.round(total).toLocaleString("en-IN")}</h3>
+
+        <p>Duration: ${days} Days</p>
+
+    `;
+
+}
+
+// START WEBSITE
+
+showCountries(countries);
+
+</script>
+
+</body>
+</html>
