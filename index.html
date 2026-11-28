@@ -604,4 +604,249 @@ showCountries(countries);
 </script>
 
 </body>
-</html>
+</html><!-- =====================================
+     ZUSE WORLD EXPLORER
+     COLORFUL FLOATING NAMES
+===================================== -->
+
+<div id="zuse-floating-names" aria-hidden="true">
+
+  <span class="zuse-name name-one">KESHAB</span>
+  <span class="zuse-name name-two">NARAYAN</span>
+  <span class="zuse-name name-three">JASUDA</span>
+  <span class="zuse-name name-four">AMARAJ</span>
+  <span class="zuse-name name-five">MAMITA</span>
+  <span class="zuse-name name-six">MAHESH</span>
+
+</div>
+
+
+<!-- =====================================
+     ZUSE CONTACT SECTION
+===================================== -->
+
+<section id="zuse-contact">
+
+  <div class="zuse-contact-card">
+
+    <h2>CONTACT US</h2>
+
+    <div class="zuse-contact-line"></div>
+
+    <h3>ZUSE LARAB</h3>
+
+    <p>
+      Thank you for exploring ZUSE WORLD EXPLORER.
+      Your suggestions and feedback are always welcome.
+    </p>
+
+    <div class="zuse-email">
+      ✉️ zuselarab@gmail.com
+    </div>
+
+    <a
+      href="mailto:zuselarab@gmail.com?subject=ZUSE%20WORLD%20EXPLORER%20Feedback"
+      class="zuse-email-button">
+      ✉ CONTACT ME
+    </a>
+
+    <p class="zuse-footer-text">
+      © 2026 ZUSE WORLD EXPLORER
+    </p>
+
+  </div>
+
+</section>
+
+
+<style>
+
+/* FLOATING NAME CONTAINER */
+
+#zuse-floating-names {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ALL NAMES */
+
+#zuse-floating-names .zuse-name {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: clamp(14px, 2.5vw, 23px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  text-shadow: 0 0 12px currentColor;
+  animation: zuseMovingNames 18s infinite alternate ease-in-out;
+}
+
+/* DIFFERENT COLORS AND POSITIONS */
+
+#zuse-floating-names .name-one {
+  color: #ff1744;
+  animation-duration: 17s;
+}
+
+#zuse-floating-names .name-two {
+  color: #00e5ff;
+  animation-duration: 21s;
+  animation-delay: -3s;
+}
+
+#zuse-floating-names .name-three {
+  color: #ffeb3b;
+  animation-duration: 19s;
+  animation-delay: -6s;
+}
+
+#zuse-floating-names .name-four {
+  color: #76ff03;
+  animation-duration: 23s;
+  animation-delay: -8s;
+}
+
+#zuse-floating-names .name-five {
+  color: #e040fb;
+  animation-duration: 20s;
+  animation-delay: -4s;
+}
+
+#zuse-floating-names .name-six {
+  color: #ff9100;
+  animation-duration: 22s;
+  animation-delay: -10s;
+}
+
+/* MOVEMENT ANIMATION */
+
+@keyframes zuseMovingNames {
+
+  0% {
+    transform: translate(0, 5vh) rotate(-8deg);
+  }
+
+  25% {
+    transform: translate(65vw, 20vh) rotate(8deg);
+  }
+
+  50% {
+    transform: translate(25vw, 45vh) rotate(-5deg);
+  }
+
+  75% {
+    transform: translate(70vw, 65vh) rotate(10deg);
+  }
+
+  100% {
+    transform: translate(10vw, 80vh) rotate(-8deg);
+  }
+
+}
+
+/* CONTACT SECTION */
+
+#zuse-contact {
+  position: relative;
+  z-index: 20;
+  padding: 50px 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.zuse-contact-card {
+  width: 100%;
+  max-width: 600px;
+  padding: 35px 20px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(135deg, #101b3a, #263c70);
+  border: 1px solid rgba(0, 229, 255, 0.5);
+  border-radius: 22px;
+  box-shadow: 0 0 25px rgba(0, 229, 255, 0.3);
+}
+
+.zuse-contact-card h2 {
+  color: #00e5ff;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.zuse-contact-line {
+  width: 90px;
+  height: 4px;
+  margin: 0 auto 20px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #00e5ff, #e040fb);
+}
+
+.zuse-contact-card h3 {
+  color: #ffeb3b;
+  font-size: 25px;
+}
+
+.zuse-contact-card p {
+  line-height: 1.7;
+}
+
+.zuse-email {
+  margin: 20px 0;
+  color: #00e5ff;
+  font-size: 17px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.zuse-email-button {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #00bcd4, #9c27b0);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: transform 0.3s ease;
+}
+
+.zuse-email-button:hover {
+  transform: scale(1.06);
+}
+
+.zuse-contact-card .zuse-footer-text {
+  margin-top: 30px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+/* MOBILE FRIENDLY */
+
+@media (max-width: 600px) {
+
+  .zuse-contact-card {
+    padding: 28px 15px;
+  }
+
+  .zuse-contact-card h2 {
+    font-size: 25px;
+  }
+
+}
+
+/* RESPECT REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #zuse-floating-names .zuse-name {
+    animation: none;
+  }
+
+}
+
+</style>
