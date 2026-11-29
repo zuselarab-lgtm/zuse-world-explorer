@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zuselarab-lgtm.github.io/zuse-world-explorer/sitemap.xml
